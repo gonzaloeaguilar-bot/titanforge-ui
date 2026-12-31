@@ -115,7 +115,7 @@ export const GUIDES = {
         links: [
           ['/pricing', 'Plans and pricing'],
           ['/coaching', 'What coaching includes'],
-          ['/coaching-intensive#apply', 'Apply for coaching'],
+          ['/apply', 'Apply for coaching'],
         ],
       },
     ],
@@ -220,7 +220,7 @@ export const GUIDES = {
         links: [
           ['/coaching', 'What coaching actually includes'],
           ['/pricing', 'Plans and pricing'],
-          ['/coaching-intensive#apply', 'Apply for coaching'],
+          ['/apply', 'Apply for coaching'],
         ],
       },
     ],
@@ -280,7 +280,6 @@ export const GUIDES = {
         paras: [
           'Small individual practices sell something the larger platforms structurally cannot: the same person reads every check-in, and there is no assignment queue between you and them.',
           'Titan Forge Fitness is ours. It is founded and led by Steve "Doc" Ginevan, PhD, it runs online coaching worldwide and in-person training near Parker and Englewood, Colorado, and it publishes its rates rather than quoting after a sales call. Applications are reviewed before any call and people do get told coaching is not the right step.',
-          'Gains From Geebs is a separate brand run by Kris Oddo, NASM-CPT, which we work alongside. Its site describes 1:1 online fitness coaching covering training, nutrition and accountability, with no assistants and no copy-paste programming, and a free application.',
           'The honest weakness of this category is capacity. One person can only carry so many clients, so availability moves, and a practice that always has room is telling you something either good or bad depending on why.',
         ],
         links: [
@@ -359,7 +358,7 @@ export const GUIDES = {
     ],
     faqs: [
       ['Who is the best online fitness coach for men over 40?', 'There is no single best one, because the options solve different problems. Barbell-strength specialists suit people whose goal is the lifts. Physique and hypertrophy systems suit people who want a published methodology. Individual practices suit people who want one named coach who knows their week. App-first tiers suit people who have not yet run a structured plan to completion. A local in-person trainer beats all of them if you have never trained with a barbell.'],
-      ['Which providers are named on this page and why?', 'Barbell Logic, Renaissance Periodization, Titan Forge Fitness and Gains From Geebs. Each was checked against its own live public page on 16 September 2026 and we only repeat what those pages say about themselves. Titan Forge publishes this list and is one of the options on it, which you should factor in.'],
+      ['Which providers are named on this page and why?', 'Barbell Logic, Renaissance Periodization and Titan Forge Fitness. Each was checked against its own live public page on 16 September 2026 and we only repeat what those pages say about themselves. Titan Forge publishes this list and is one of the options on it, which you should factor in.'],
       ['Why does this page not compare prices?', 'Because prices change and a stale number on our page would be worse than no number. We publish our own current rates on the pricing page and link out for everyone else.'],
       ['Is this a ranked list?', 'No. There is no score, no ranking and no affiliate arrangement behind any name here. The providers are grouped by the kind of problem they are built for, which is the comparison that actually helps you choose.'],
       ['Is online coaching a good idea after 40?', 'It can be, and the age itself is not the deciding factor. What decides it is whether the thing you are missing is knowing what to do and what to change, or something else. Recovery, joint tolerance, sleep and accumulated life stress need more respect after 40, and any coaching worth paying for adjusts the plan around them.'],
@@ -682,7 +681,7 @@ export const GUIDES = {
           'If you take a GLP-1 medicine, say so when you apply; Steve "Doc" Ginevan, PhD reviews your goal, training history and schedule before any call. Coaching is online worldwide and in person at 9780 S Meridian Blvd, Englewood, CO 80112. Standard coaching is ' + STANDARD + ' and nutrition-only coaching is ' + NUTRITION_ONLY + '. The pricing page has the full list.',
         ],
         links: [
-          ['/coaching-intensive#apply', 'Apply for coaching'],
+          ['/apply', 'Apply for coaching'],
           ['/pricing', 'Current plans and rates'],
           ['/guides/how-we-read-a-study', 'How we read a study'],
         ],
@@ -853,7 +852,7 @@ export const GUIDES = {
         links: [
           ['/science/training-with-joint-pain', 'Training around joint pain, the full article'],
           ['/for/personal-training-englewood-centennial', 'In-person training in Englewood and Centennial'],
-          ['/coaching-intensive#apply', 'Apply for coaching'],
+          ['/apply', 'Apply for coaching'],
         ],
       },
     ],

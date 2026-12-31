@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { trackScholarshipEvent } from "../lib/scholarshipAnalytics";
 
-type Coach = "steve" | "kris";
+type Coach = "steve";
 
 const COACHES: Record<Coach, {
   name: string;
@@ -18,13 +18,6 @@ const COACHES: Record<Coach, {
     image: "/assets/images/site-founder.jpg",
     bio: "Steve builds strength programs around your schedule, training history, and progressive goals—not a generic template.",
     detail: "During your 30 days, you will receive a personalized program, weekly form feedback, macro guidance, and clear methodology documents.",
-  },
-  kris: {
-    name: "Kris Oddo",
-    specialty: "Nutrition & Compliance",
-    image: "/assets/images/kris-hero.jpg",
-    bio: "Kris builds nutrition coaching around travel, family, work, and real life—without guilt or rigid meal plans.",
-    detail: "During your 30 days, you will receive a practical meal framework, compliance tracking, a cook-along, and progress check-ins.",
   },
 };
 
@@ -43,7 +36,7 @@ export function CoachPortraits() {
 
   return (
     <>
-      <div className="coaching-intensive__coach-portraits" aria-label="Your coaches: Steve Ginevan and Kris Oddo">
+      <div className="coaching-intensive__coach-portraits" aria-label="Your coach: Steve Ginevan">
         {(Object.keys(COACHES) as Coach[]).map((key) => {
           const item = COACHES[key];
           return (
@@ -60,7 +53,7 @@ export function CoachPortraits() {
               >
                 <span className="sr-only">Learn about {item.name}</span>
               </button>
-              <figcaption><strong>{key === "steve" ? "Steve" : "Kris"}</strong><span>{key === "steve" ? "Strength" : "Nutrition"}</span></figcaption>
+              <figcaption><strong>Steve</strong><span>Strength</span></figcaption>
             </figure>
           );
         })}

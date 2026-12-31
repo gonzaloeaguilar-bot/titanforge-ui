@@ -5,6 +5,11 @@ export const retiredRoutes = {
   // 2026-10-27: legacy service endpoint had no consumer page and returned 404.
   // /coaching is the maintained explanation of the same service.
   '/services': '/coaching',
+  // 2026-12-30: the 30-day coaching scholarship pages (a joint offer with another
+  // brand) were removed at the owner's request. Applications go through /apply.
+  '/coaching-intensive': '/apply',
+  '/coaching-intensive/apply': '/apply',
+  '/coaching-intensive/terms': '/terms',
   // Internal portfolio/operations material does not belong in a fitness-buyer's
   // indexable blog corpus. Keep the old public URL recoverable, but send it to
   // the maintained resource library rather than presenting it as coaching advice.

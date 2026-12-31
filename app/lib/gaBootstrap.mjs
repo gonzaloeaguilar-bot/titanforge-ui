@@ -19,9 +19,9 @@
  * square band is 0.94-1.08 so real near-square monitors (LG DualUp 2560x2880,
  * ratio 0.89) stay measured.
  *
- * /team/* is Steve and Kris's internal weekly board (88 page views in the same
- * window), not audience — it is excluded here and in titan-events.js for
- * client-side navigations into it.
+ * /team/* was an internal team board, since removed from the site. The path
+ * stays excluded here and in titan-events.js so a stale link into it is never
+ * measured as audience.
  */
 
 export const GA_BOT_UA_PATTERN =

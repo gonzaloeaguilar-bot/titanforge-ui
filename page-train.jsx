@@ -22,8 +22,7 @@ const COACH_MODES = [
    app/lib/staticRouteContent.mjs so a human sees what an AI engine quotes.
    Before this, humans saw 518 words and crawlers 2,942 — a 5.7x gap, the widest
    on the site. Every claim here is the same corrected text as the route data:
-   Steve leads Titan Forge, Kris coaches only on the joint 30-day intensive, and
-   nothing promises an outcome. */
+   Steve leads Titan Forge, and nothing promises an outcome. */
 const COACH_PILLARS = [
   ['Individualized training & progressive overload', 'Programming matched to your lifting experience, joint mobility, equipment, and the days you can genuinely train. Compound patterns first: squats, hip hinges, presses, rows, and loaded carries.'],
   ['Nutrition baselines, not food rules', 'A daily protein baseline and calorie guideline set from your body composition and schedule. Sustainable defaults that survive client dinners, travel, and weekends.'],
@@ -82,7 +81,7 @@ function CoachingPage() {
 
       <section className="section section--inset">
         <div className="wrap split">
-          <Photo className="split__media" src="assets/images/site-unnamed-6.jpg" alt="Titan Forge team at a live event" tag="Live site crew" pos="center 20%" />
+          <Photo className="split__media" src="assets/images/site-unnamed-6.jpg" alt="Steve 'Doc' Ginevan, PhD, founder and head coach of Titan Forge Fitness" tag="Founder &amp; head coach" pos="center 20%" />
           <div>
             <Eyebrow>What’s Included</Eyebrow>
             <h3>The coaching system, not just the workouts.</h3>

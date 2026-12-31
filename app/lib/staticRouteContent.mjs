@@ -196,7 +196,6 @@ function isPublicConsumerRoute(route) {
   if (Object.hasOwn(retiredRoutes, route)) return false;
   if (isRedirectOnlyRoute(route)) return false;
   if (RETIRED_RESOURCE_ROUTES.has(route)) return false;
-  if (route === '/team/weekly-handoff' && IS_PRODUCTION) return false;
   if (!IS_PRODUCTION) return true;
   // The public FAQ hub keeps consumer questions only at render time. Its UAT
   // metadata also carries an AI-citation audit signal, which must not retire
@@ -1194,13 +1193,6 @@ const ROUTES = {
     type: 'WebPage',
     intent: 'daily_tool',
     keywords: 'daily training readiness, workout readiness check, daily fitness recovery, fitness readiness tracker, local daily log',
-  },
-  '/team/weekly-handoff': {
-    title: 'Steve + Kris Weekly Task Handoff — Titan Forge Fitness',
-    description: 'A private UAT weekly handoff for Steve and Kris: review last week, complete this week\'s actions, and carry the next priorities forward.',
-    type: 'WebPage',
-    intent: 'team_handoff',
-    keywords: 'Titan Forge weekly handoff, Steve Kris weekly tasks, Titan Forge UAT',
   },
   '/resources/how-to-calculate-macros': {
     title: 'How To Actually Calculate Your Macros — Titan Forge Fitness',
@@ -5631,9 +5623,8 @@ const ROUTE_FAQS = {
     ['Does the shop page use live Shopify products?', 'Yes. The page reads the Titan Forge Shopify catalog and sends product-detail, cart, account, and checkout activity to the Shopify store. If the catalog API is temporarily unavailable, the page uses a limited fallback rather than inventing availability.'],
   ],
   '/about': [
-    ['Who coaches at Titan Forge Fitness?', 'Two coaches lead Titan Forge: founder and head coach Steve "Doc" Ginevan, PhD, and VP and executive coach Kris. They coach clients in person in Englewood, Colorado and online worldwide.'],
-    ['How do the two coaches differ?', 'Steve "Doc" Ginevan, PhD focuses on methodical, data-driven programming, movement quality, and body recomposition. Kris specializes in high-touch accountability for busy professionals with demanding schedules.'],
-    ['Which coach will I work with?', 'Steve and Kris review every application together and match you with the coach who fits your goals, schedule, and communication style.'],
+    ['Who coaches at Titan Forge Fitness?', 'Titan Forge is led by founder and head coach Steve "Doc" Ginevan, PhD. He coaches clients in person in Englewood, Colorado and online worldwide.'],
+    ['Who reviews my application?', 'Steve "Doc" Ginevan, PhD reviews every application personally and maps the right starting plan for your goals, schedule, and communication style.'],
     ['What is the Titan Forge coaching philosophy?', 'The philosophy is foundation first: assess the person, build repeatable training and nutrition habits, communicate honestly, and adjust from evidence instead of hype.'],
   ],
   '/contact': [
@@ -6237,7 +6228,7 @@ const ROUTE_FAQ_EXPANSIONS = {
     ['What equipment do I need to participate in online coaching?', 'Coaching programs are built around your actual training environment. We design customized programs for full commercial gyms, minimalist home garage gyms with barbells and power racks, dumbbell-only setups, and flexible bodyweight or resistance-band routines for frequent travelers.'],
     ['How are nutrition targets calculated and updated?', 'Your coach sets a daily protein baseline and calorie guideline from your current body composition, training load, and schedule, rather than assigning a rigid meal plan. Sustainable whole-food defaults come first. Targets are adjusted from two to three weeks of verified weight, measurement, and adherence trend data, so a single heavy or light week does not move the plan.'],
     ['What happens when I travel or work irregular hours?', 'Your coach plans for disruption before it happens rather than reacting to it afterwards. That means a shortened session you can run in a hotel gym, a bodyweight fallback when there is no equipment at all, and eating-out defaults that keep protein and calories roughly on target. The aim is to keep the week intact, not to replicate a perfect one.'],
-    ['Who coaches at Titan Forge?', 'Titan Forge Fitness is founded and led by Steve "Doc" Ginevan, PhD. He coaches training, nutrition, and accountability from an analytical, evidence-driven standpoint: assessment first, a plan built around your real constraints, then weekly check-ins that adjust from measured trends. Kris Oddo coaches alongside Steve on the 30-day coaching intensive that Titan Forge runs jointly with Gains From Geebs, which is a separate offer from ongoing 1:1 coaching.'],
+    ['Who coaches at Titan Forge?', 'Titan Forge Fitness is founded and led by Steve "Doc" Ginevan, PhD. He coaches training, nutrition, and accountability from an analytical, evidence-driven standpoint: assessment first, a plan built around your real constraints, then weekly check-ins that adjust from measured trends.'],
     ['What is the difference between the website support assistant and the human coaches?', 'The website support assistant provides immediate answers to general service and informational questions on the site. All individual client assessments, program creation, lifting video reviews, weekly check-in evaluations, and training adjustments are performed directly by your human coach.'],
     ['Why does Titan Forge avoid guaranteed-outcome promises?', 'Individual fitness adaptations depend on starting health, adherence, genetic factors, sleep quality, stress levels, and consistent follow-through over time. Promising guaranteed transformations is medically and ethically inappropriate. Titan Forge focuses on rigorous, evidence-aware coaching processes and transparent progress tracking.'],
     ['How does online coaching compare to hiring a local personal trainer in Parker or Englewood?', 'Local in-person training is ideal for lifters needing hands-on spotting and live equipment guidance during a scheduled gym hour. Online coaching provides full weekly programming, video form feedback, complete nutrition guidance, and ongoing accountability across all seven days of the week, with complete scheduling flexibility.'],
@@ -7190,15 +7181,15 @@ const PAGE_PRIMARY_ANSWERS = {
     'If you are not sure whether coaching is the right next step, that is normal. Apply and Steve reviews your goal, training history, and schedule before any call, then maps the starting point that fits — coaching, a membership, or free resources.',
   ],
   '/about': [
-    'Titan Forge Fitness is a personal training gym in Englewood, Colorado, led by founder Steve "Doc" Ginevan, PhD and VP Kris. Clients train with Doc and Kris in person at 9780 S Meridian Blvd, or work with them online worldwide on custom training and nutrition.',
-    'The coaching team combines methodical, evidence-led programming with high-touch executive accountability. Every client gets 100% personalized coaching with direct access to a real coach, custom routines, and objective progress tracking.',
-    'To get started, apply for coaching online. Steve and Kris review your background, schedule, and goals, then match you with the right coach and starting point.',
+    'Titan Forge Fitness is a personal training gym in Englewood, Colorado, led by founder Steve "Doc" Ginevan, PhD. Clients train with Doc in person at 9780 S Meridian Blvd, or work with him online worldwide on custom training and nutrition.',
+    'Titan Forge combines methodical, evidence-led programming with direct accountability. Every client gets 100% personalized coaching with direct access to a real coach, custom routines, and objective progress tracking.',
+    'To get started, apply for coaching online. Steve reviews your background, schedule, and goals, then maps the right starting point.',
   ],
 };
 
 const PAGE_PRIMARY_SIGNALS = {
   '/about': [
-    'Coaches: Steve "Doc" Ginevan, PhD (Founder & Head Coach) and Kris (VP & Executive Coach).',
+    'Coach: Steve "Doc" Ginevan, PhD (Founder & Head Coach).',
     'Facility: 9780 S Meridian Blvd, Englewood, CO 80112, serving Englewood, Lone Tree, Centennial, and the Denver Tech Center.',
     'Services: 1:1 in-person personal training and online fitness and nutrition coaching worldwide.',
     'Approach: Evidence-based exercise programming, customized nutrition, and direct human accountability.',
@@ -7272,8 +7263,8 @@ const GOOGLE_PROOF = {
   count: reviewsSnapshot.count,
   profileUrl: 'https://www.google.com/search?kgmid=/g/11m6cd7w45&hl=en-US&q=Titan+Forge+Fitness,+Corp.',
   quotes: [
-    ['Logan Mandeville', 'Awesome Coaches, Great Workouts! Titan Forge is amazing! Steve and Kris are both awesome coaches.'],
-    ['Skyler Rauch', "The guys at Titan Forge are amazing! I've been training with Kris for the past month and I've honestly been having the best time. Everyone I've met is super friendly and so responsive and supportive!"],
+    ['Logan Mandeville', 'Awesome Coaches, Great Workouts! Titan Forge is amazing!'],
+    ['Skyler Rauch', "Everyone I've met is super friendly and so responsive and supportive!"],
     ['Nick Stahlman', 'Fantastic atmosphere, high quality equipment and cleanly facilities. Trustworthy personal training.'],
   ],
 };
@@ -7295,24 +7286,14 @@ ${quotes}
 /** Routes where a buyer is deciding, so Google proof is relevant. Not site-wide:
  *  repeating the same review block on 405 pages is duplicate boilerplate, and a
  *  resources article does not need it. */
-const GOOGLE_PROOF_ROUTES = new Set(['/', '/coaching', '/pricing', '/results', '/for/parker-personal-training', '/coaching-intensive']);
+const GOOGLE_PROOF_ROUTES = new Set(['/', '/coaching', '/pricing', '/results', '/for/parker-personal-training']);
 
 function googleProofRoutes(route) {
   return GOOGLE_PROOF_ROUTES.has(route) ? googleProofBlock() : '';
 }
 
-function clientTransformationBlock(route) {
-  if (route !== '/results') return '';
-  return `<section class="crawler-section" aria-labelledby="crawler-client-transformations-heading">
-    <h2 id="crawler-client-transformations-heading">Permissioned Client Transformations</h2>
-    <p>These are the same client photos published through Gains From Geebs coaching, shared with permission. Each is an individual story, not a promise that another person will have the same result.</p>
-    <figure><img src="/assets/images/geebs-joe-15lb-1month.jpg" alt="Client Joe before and after photos one month apart with his message about the first month of coaching" loading="lazy"><figcaption><strong>Joe, one month apart.</strong> Joe shared the photos as 200 pounds and 185 pounds. Those are his own reported weights.</figcaption></figure>
-    <figure><img src="/assets/images/geebs-new-program-results.jpg" alt="Anonymous client before and after photos with a message about results on a new program" loading="lazy"><figcaption><strong>Anonymous client.</strong> Shared with permission. He said, “Loving the results I’m seeing so far with the new program.” No timeline or weight figures were shared.</figcaption></figure>
-    <figure><img src="/assets/images/geebs-conor-5lb-muscle-3mo.jpg" alt="Client Conor before and after photos three months apart with his message about the coaching process" loading="lazy"><figcaption><strong>Conor, three months apart.</strong> Shared with Conor’s permission. His coach’s note on the photos records five pounds of muscle over three months.</figcaption></figure>
-    <figure><img src="/assets/images/geebs-sam-strength-confidence.jpg" alt="Client Sam before and after photos with his message about building strength and confidence" loading="lazy"><figcaption><strong>Sam.</strong> Shared with Sam’s permission. He said the structure and intensity helped him build strength, confidence, and the physique he had been working toward. No timeline or weight figures were shared.</figcaption></figure>
-    <figure><img src="/assets/images/geebs-traveling-transformation.jpg" alt="Anonymous client side and back before and after transformation photos" loading="lazy"><figcaption><strong>Anonymous client, side and back views.</strong> Shared with permission without a name. The photos are shown as supplied; no timeline or weight figure is attributed.</figcaption></figure>
-    <p>Individual results vary with starting point, consistency, recovery, health context, and follow-through. These photos do not promise a particular result or timeline.</p>
-  </section>`;
+function clientTransformationBlock() {
+  return '';
 }
 
 function staticPrimaryAnswer(route, meta) {
@@ -7511,96 +7492,6 @@ export function staticFaqsForRoute(route, meta = ROUTES[route]) {
   return faqEntriesForRoute(route, meta);
 }
 
-const SISTER_SITE_LINKS = {
-  // Gains From Geebs is the sister site in the same ecosystem: same methodology,
-  // same customer, different surface. Titan Forge is the store; Geebs is the
-  // education/demand engine. Pairings are topical, computed from both live
-  // sitemaps, and every target was verified HTTP 200 when this was written.
-  '/for/body-recomposition': '<a href="https://gainsfromgeebs.com/tools/body-recomposition-calculator">Body recomposition calculator</a>',
-  '/for/busy-professionals': '<a href="https://gainsfromgeebs.com/for/busy-professionals">Busy professionals</a>',
-  '/for/men-over-40': '<a href="https://gainsfromgeebs.com/science/questions/should-men-over-30-take-creatine">Should men over 30 take creatine</a>',
-  '/coaching': '<a href="https://gainsfromgeebs.com/guides/how-much-does-an-online-fitness-coach-cost?utm_source=titanforgefit&utm_medium=referral&utm_campaign=titanforge_geebs_coaching_cost_bridge">How much does an online fitness coach cost</a>',
-  '/resources/alcohol-and-fat-loss-without-starting-over': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/am-i-ready-for-online-fitness-coaching': '<a href="https://gainsfromgeebs.com/guides/what-does-an-online-fitness-coach-do">What does an online fitness coach do</a>',
-  '/resources/beginner-nutrition-for-fat-loss': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/beginner-strength-training': '<a href="https://gainsfromgeebs.com/science/studies/reduced-training-frequency-strength-morphology-2024">Reduced training frequency strength morphology 2024</a>',
-  '/resources/body-recomposition-basics': '<a href="https://gainsfromgeebs.com/tools/body-recomposition-calculator">Body recomposition calculator</a>',
-  '/resources/body-recomposition-vs-weight-loss': '<a href="https://gainsfromgeebs.com/tools/body-recomposition-calculator">Body recomposition calculator</a>',
-  '/resources/calorie-deficit-basics-for-beginners': '<a href="https://gainsfromgeebs.com/tools/calorie-deficit-calculator">Calorie deficit calculator</a>',
-  '/resources/calorie-deficit-without-losing-strength': '<a href="https://gainsfromgeebs.com/guides/why-am-i-not-losing-weight-in-a-calorie-deficit">Why am i not losing weight in a calorie deficit</a>',
-  '/resources/cardio-vs-lifting-for-fat-loss': '<a href="https://gainsfromgeebs.com/science/weekly-digest/cardio-dose-fat-loss">Cardio dose fat loss</a>',
-  '/resources/coaching-value-vs-fitness-apps-and-templates': '<a href="https://gainsfromgeebs.com/vs/fitness-apps">Fitness apps</a>',
-  '/resources/dynamic-warmup-before-strength-training': '<a href="https://gainsfromgeebs.com/science/studies/reduced-training-frequency-strength-morphology-2024">Reduced training frequency strength morphology 2024</a>',
-  '/resources/exercise-modifications-for-pain-free-training': '<a href="https://gainsfromgeebs.com/science/studies/exercise-training-crf-older-adults-meta-2026">Exercise training crf older adults meta 2026</a>',
-  '/resources/exercise-order-in-strength-training': '<a href="https://gainsfromgeebs.com/science/studies/reduced-training-frequency-strength-morphology-2024">Reduced training frequency strength morphology 2024</a>',
-  '/resources/fat-loss-after-40-without-crash-dieting': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/fat-loss-plateau-troubleshooting': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/first-30-days-online-fitness-coaching': '<a href="https://gainsfromgeebs.com/guides/what-does-an-online-fitness-coach-do">What does an online fitness coach do</a>',
-  '/resources/first-month-strength-training-mistakes': '<a href="https://gainsfromgeebs.com/science/studies/reduced-training-frequency-strength-morphology-2024">Reduced training frequency strength morphology 2024</a>',
-  '/resources/fitness-coach-communication-and-boundaries': '<a href="https://gainsfromgeebs.com/vs/ai-fitness-coach">Ai fitness coach</a>',
-  '/resources/fitness-coach-red-flags-before-applying': '<a href="https://gainsfromgeebs.com/vs/ai-fitness-coach">Ai fitness coach</a>',
-  '/resources/fitness-coaching-vs-group-classes': '<a href="https://gainsfromgeebs.com/vs/group-fitness-classes">Group fitness classes</a>',
-  '/resources/fitness-plan-for-busy-professionals': '<a href="https://gainsfromgeebs.com/for/busy-professionals">Busy professionals</a>',
-  '/resources/grocery-defaults-for-fat-loss': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/healthy-snacks-and-cravings-for-fat-loss': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/high-protein-breakfasts-for-busy-adults': '<a href="https://gainsfromgeebs.com/science/studies/protein-lean-mass-function-older-adults-review-2026">Protein lean mass function older adults review 2026</a>',
-  '/resources/hiit-vs-steady-state-cardio': '<a href="https://gainsfromgeebs.com/science/questions/is-hiit-better-than-steady-cardio-for-fat-loss">Is hiit better than steady cardio for fat loss</a>',
-  '/resources/home-gym-strength-training-basics': '<a href="https://gainsfromgeebs.com/science/studies/reduced-training-frequency-strength-morphology-2024">Reduced training frequency strength morphology 2024</a>',
-  '/resources/how-busy-professionals-stay-consistent': '<a href="https://gainsfromgeebs.com/for/busy-professionals">Busy professionals</a>',
-  '/resources/how-many-sets-to-build-muscle': '<a href="https://gainsfromgeebs.com/science/questions/how-many-sets-to-build-muscle">How many sets to build muscle</a>',
-  '/resources/how-men-over-40-build-muscle': '<a href="https://gainsfromgeebs.com/guides/how-to-build-muscle-on-a-plant-based-diet-for-men">How to build muscle on a plant based diet for men</a>',
-  '/resources/how-to-add-cardio-without-losing-strength': '<a href="https://gainsfromgeebs.com/science/questions/should-you-track-strength-while-losing-weight">Should you track strength while losing weight</a>',
-  '/resources/how-to-build-muscle-without-dirty-bulking': '<a href="https://gainsfromgeebs.com/science/questions/how-to-lose-fat-without-losing-muscle">How to lose fat without losing muscle</a>',
-  '/resources/how-to-check-fitness-coach-credentials': '<a href="https://gainsfromgeebs.com/vs/ai-fitness-coach">Ai fitness coach</a>',
-  '/resources/how-to-choose-a-fitness-coach': '<a href="https://gainsfromgeebs.com/vs/ai-fitness-coach">Ai fitness coach</a>',
-  '/resources/how-to-choose-personal-trainer-parker-co': '<a href="https://gainsfromgeebs.com/vs/hiring-a-personal-trainer">Hiring a personal trainer</a>',
-  '/resources/how-to-eat-out-without-ruining-fat-loss': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/how-to-get-back-on-track-after-overeating': '<a href="https://gainsfromgeebs.com/guides/getting-back-in-shape-after-a-long-break">Getting back in shape after a long break</a>',
-  '/resources/how-to-handle-social-events-while-dieting': '<a href="https://gainsfromgeebs.com/science/questions/how-do-you-avoid-losing-muscle-while-dieting">How do you avoid losing muscle while dieting</a>',
-  '/resources/how-to-know-if-you-need-a-fitness-coach': '<a href="https://gainsfromgeebs.com/vs/ai-fitness-coach">Ai fitness coach</a>',
-  '/resources/how-to-set-realistic-fat-loss-or-muscle-gain-expectations': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/how-to-talk-to-a-fitness-coach-before-joining': '<a href="https://gainsfromgeebs.com/vs/ai-fitness-coach">Ai fitness coach</a>',
-  '/resources/how-to-tell-if-a-workout-plan-is-too-hard-or-too-easy': '<a href="https://gainsfromgeebs.com/vs/diy-workout-plan">Diy workout plan</a>',
-  '/resources/maintenance-calories-after-fat-loss': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/meal-prep-for-busy-professionals': '<a href="https://gainsfromgeebs.com/for/busy-professionals">Busy professionals</a>',
-  '/resources/minimal-equipment-workout-plan': '<a href="https://gainsfromgeebs.com/vs/diy-workout-plan">Diy workout plan</a>',
-  '/resources/nootropics-vs-pre-workout': '<a href="https://gainsfromgeebs.com/science/questions/can-pre-workout-at-night-hurt-sleep">Can pre workout at night hurt sleep</a>',
-  '/resources/online-fitness-coaching-answer-brief': '<a href="https://gainsfromgeebs.com/guides/what-does-an-online-fitness-coach-do">What does an online fitness coach do</a>',
-  '/resources/online-fitness-coaching-vs-ai-workout-apps': '<a href="https://gainsfromgeebs.com/vs/fitness-apps">Fitness apps</a>',
-  '/resources/personal-trainer-vs-online-fitness-coach': '<a href="https://gainsfromgeebs.com/guides/what-does-an-online-fitness-coach-do">What does an online fitness coach do</a>',
-  '/resources/plant-protein-vs-whey': '<a href="https://gainsfromgeebs.com/science/studies/whey-protein-sarcopenia-rct-meta-2024">Whey protein sarcopenia rct meta 2024</a>',
-  '/resources/post-workout-nutrition-for-recovery': '<a href="https://gainsfromgeebs.com/science/questions/does-omega-3-help-workout-recovery">Does omega 3 help workout recovery</a>',
-  '/resources/pre-workout-meal-for-strength-training': '<a href="https://gainsfromgeebs.com/science/studies/reduced-training-frequency-strength-morphology-2024">Reduced training frequency strength morphology 2024</a>',
-  '/resources/pre-workout-supplements-and-caffeine': '<a href="https://gainsfromgeebs.com/science/questions/can-pre-workout-at-night-hurt-sleep">Can pre workout at night hurt sleep</a>',
-  '/resources/protein-calories-and-muscle-gain': '<a href="https://gainsfromgeebs.com/science/studies/plant-animal-protein-muscle-meta-2025">Plant animal protein muscle meta 2025</a>',
-  '/resources/protein-fiber-and-satiety-for-fat-loss': '<a href="https://gainsfromgeebs.com/science/weekly-digest/protein-satiety-recomposition">Protein satiety recomposition</a>',
-  '/resources/protein-how-much-and-timing': '<a href="https://gainsfromgeebs.com/science/studies/protein-timing-adaptations-meta-2025">Protein timing adaptations meta 2025</a>',
-  '/resources/protein-powder-vs-whole-food': '<a href="https://gainsfromgeebs.com/science/protein-powder-vs-whole-food-protein">Protein powder vs whole food protein</a>',
-  '/resources/questions-to-ask-before-hiring-online-fitness-coach': '<a href="https://gainsfromgeebs.com/guides/what-does-an-online-fitness-coach-do">What does an online fitness coach do</a>',
-  '/resources/range-of-motion-and-strength-training': '<a href="https://gainsfromgeebs.com/science/studies/reduced-training-frequency-strength-morphology-2024">Reduced training frequency strength morphology 2024</a>',
-  '/resources/return-to-strength-training-after-layoff': '<a href="https://gainsfromgeebs.com/science/studies/reduced-training-frequency-strength-morphology-2024">Reduced training frequency strength morphology 2024</a>',
-  '/resources/simple-meal-structure-for-fat-loss': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/sleep-debt-and-training-performance': '<a href="https://gainsfromgeebs.com/science/studies/sleep-deprivation-performance-meta-2025">Sleep deprivation performance meta 2025</a>',
-  '/resources/sleep-recovery-and-fat-loss': '<a href="https://gainsfromgeebs.com/science/sleep-and-fat-loss-studies">Sleep and fat loss studies</a>',
-  '/resources/soreness-vs-pain-in-strength-training': '<a href="https://gainsfromgeebs.com/science/studies/reduced-training-frequency-strength-morphology-2024">Reduced training frequency strength morphology 2024</a>',
-  '/resources/strength-training-after-40-without-beating-up-joints': '<a href="https://gainsfromgeebs.com/science/studies/reduced-training-frequency-strength-morphology-2024">Reduced training frequency strength morphology 2024</a>',
-  '/resources/strength-training-for-fat-loss': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/strength-training-over-40': '<a href="https://gainsfromgeebs.com/science/studies/reduced-training-frequency-strength-morphology-2024">Reduced training frequency strength morphology 2024</a>',
-  '/resources/stress-and-fat-loss-plateaus': '<a href="https://gainsfromgeebs.com/science/weekly-digest/muscle-retention-fat-loss">Muscle retention fat loss</a>',
-  '/resources/supplements-for-muscle-recovery-and-sleep': '<a href="https://gainsfromgeebs.com/science/studies/acute-sleep-deprivation-muscle-protein-synthesis-2021">Acute sleep deprivation muscle protein synthesis 2021</a>',
-  '/resources/weekend-eating-plan-for-fat-loss': '<a href="https://gainsfromgeebs.com/science/studies/time-restricted-eating-fat-loss-meta-2024">Time restricted eating fat loss meta 2024</a>',
-  '/resources/weekend-eating-without-starting-over': '<a href="https://gainsfromgeebs.com/for/men-starting-over-after-a-breakup-or-divorce">Men starting over after a breakup or divorce</a>',
-  '/resources/what-affects-online-fitness-coaching-cost': '<a href="https://gainsfromgeebs.com/guides/how-much-does-an-online-fitness-coach-cost">How much does an online fitness coach cost</a>',
-  '/resources/what-questions-should-a-fitness-coach-answer-before-you-join': '<a href="https://gainsfromgeebs.com/vs/ai-fitness-coach">Ai fitness coach</a>',
-  '/resources/when-beginners-should-add-weight': '<a href="https://gainsfromgeebs.com/science/questions/should-you-track-strength-while-losing-weight">Should you track strength while losing weight</a>',
-  '/resources/when-to-adjust-workout-and-nutrition-plan': '<a href="https://gainsfromgeebs.com/vs/diy-workout-plan">Diy workout plan</a>',
-  '/resources/why-muscle-growth-stalls': '<a href="https://gainsfromgeebs.com/science/questions/does-cardio-hurt-muscle-growth">Does cardio hurt muscle growth</a>',
-  '/resources/why-titan-forge-does-not-list-generic-prices': '<a href="https://gainsfromgeebs.com/guides/why-am-i-not-losing-weight-in-a-calorie-deficit">Why am i not losing weight in a calorie deficit</a>',
-  '/resources/workout-schedule-for-busy-professionals': '<a href="https://gainsfromgeebs.com/for/busy-professionals">Busy professionals</a>',
-  '/vs/fitness-apps': '<a href="https://gainsfromgeebs.com/vs/fitness-apps">Fitness apps</a>',
-  '/vs/group-classes': '<a href="https://gainsfromgeebs.com/vs/group-fitness-classes">Group fitness classes</a>',
-};
-
 const CONTEXTUAL_SHOP_LINKS = {
   '/': 'Products are <a href="/shop">support tools</a>, never the strategy.',
   '/coaching': '<a href="/shop">Supplements</a> can support performance, but they do not replace training, nutrition, sleep, hydration, recovery, or consistency.',
@@ -7750,7 +7641,6 @@ function localConversionBlock(route) {
     <p>When searching for personal trainers near you or evaluating personal training in DTC and Englewood, live technique feedback, equipment confidence, and scheduled accountability are often the key starting factors. First confirm that the Titan Forge Fitness location works with your commute and schedule in Google Maps. Then request a local training conversation with the support you need in mind.</p>
     <p>Training from Parker? <a href="/for/parker-personal-training">Explore personal training near Parker and Englewood</a> for help deciding whether in-person technique feedback and accountability fit your needs.</p>
     <p>To make that conversation useful, bring the days and times you can train, the goal you want help with, and the training obstacle that keeps getting in the way. This helps determine whether local sessions or online coaching are the right starting point.</p>
-    <p>Not ready to commit to a full coaching application? The <a href="/coaching-intensive" data-analytics-source="homepage_static_local_training_scholarship" data-analytics-link-kind="coaching_intensive">30-day 1:1 coaching scholarship</a> is free to apply for, takes up to three people at a time, and stays open year-round.</p>
     <p><a href="${escapeHtml(GOOGLE_BUSINESS_PROFILE_URL)}" target="_blank" rel="noreferrer" data-analytics-event="google_business_profile_click" data-analytics-source="homepage_static_local_training_location" data-analytics-link-kind="google_business_profile">Confirm the Englewood location in Google Maps</a> · <a href="/apply" data-analytics-source="homepage_static_local_training_apply" data-analytics-link-kind="apply">Request a local training conversation</a></p>
   </section>`;
 }
@@ -8040,7 +7930,7 @@ const STATIC_ARTICLE_BODY_OVERRIDES = {
   </section>
   <section class="crawler-section" aria-labelledby="crawler-parker-coaches-heading">
     <h2 id="crawler-parker-coaches-heading">Who Would Coach Me, And What Do Clients Say?</h2>
-    <p>Titan Forge Fitness was founded by Steve &quot;Doc&quot; Ginevan, PhD, who is its head coach. His approach is assessment first, a plan built around your real constraints, then weekly check-ins that adjust the plan from measured trends. Google reviewers also name Kris as a coach they train with at the gym.</p>
+    <p>Titan Forge Fitness was founded by Steve &quot;Doc&quot; Ginevan, PhD, who is its head coach. His approach is assessment first, a plan built around your real constraints, then weekly check-ins that adjust the plan from measured trends.</p>
     <p>The gym holds a ${reviewsSnapshot.rating} star rating across ${reviewsSnapshot.count} Google reviews, checked ${reviewsSnapshot.verifiedOn}. Reviewers mention the coaches by name, the equipment and the atmosphere. Reviews describe how people experienced the coaching. They help you judge whether the gym is a place you would like to train; they are not a promise of a specific result, and individual outcomes depend on your starting point, consistency, recovery and health. Steve&#8217;s background is on the <a href="/coaches">coaches page</a>, and every review is on the Google Business Profile.</p>
   </section>
   <section class="crawler-section" aria-labelledby="crawler-parker-choose-heading">
@@ -8688,7 +8578,7 @@ const STATIC_ARTICLE_BODY_OVERRIDES = {
   <section class="crawler-section" aria-labelledby="crawler-d3-k2-disclosure-heading">
     <h2 id="crawler-d3-k2-disclosure-heading">Commercial-Interest Disclosure</h2>
     <p>Titan Forge sells supplements, so it has a commercial interest in this topic. This guide intentionally makes no D3/K2 product recommendation and links no D3/K2 product page. The evidence supports a need- and safety-led decision, not an automatic sale.</p>
-    <p>A product listing is not proof that the combination is necessary, safe for every person, or effective for a claimed outcome. <a href="/coaching-intensive?coach=steve#apply">Apply To Work With Steve</a> when the training, food, recovery, and consistency system needs help; medical and medication decisions remain with qualified healthcare professionals.</p>
+    <p>A product listing is not proof that the combination is necessary, safe for every person, or effective for a claimed outcome. <a href="/apply">Apply To Work With Steve</a> when the training, food, recovery, and consistency system needs help; medical and medication decisions remain with qualified healthcare professionals.</p>
   </section>
   <section class="crawler-section crawler-disclaimer" aria-labelledby="crawler-d3-k2-disclaimer-heading">
     <h2 id="crawler-d3-k2-disclaimer-heading">Supplement And Medical Disclaimer</h2>
@@ -8734,7 +8624,7 @@ const STATIC_ARTICLE_BODY_OVERRIDES = {
     <h2 id="crawler-greens-choice-heading">Use The Smallest Intervention That Matches A Defined Gap</h2>
     <p>Neither category is a universal winner. If food intake, a clinician’s assessment, or another reliable signal identifies a specific gap, choose only a product whose disclosed ingredients and amounts match that job.</p>
     <p>Do not use a greens powder as a detox or cleanse, and do not use a multivitamin as automatic insurance against every dietary shortfall. More ingredients do not automatically mean more benefit.</p>
-    <p>Related guides: <a href="/resources/supplements-foundation-first">Supplements: Foundation First</a> · <a href="/collections/supplements">Supplements Collection</a> · <a href="/collections/supplement-product-decisions">Supplement Product Decisions</a> · <a href="/coaching-intensive?coach=steve#apply">Apply To Work With Steve</a></p>
+    <p>Related guides: <a href="/resources/supplements-foundation-first">Supplements: Foundation First</a> · <a href="/collections/supplements">Supplements Collection</a> · <a href="/collections/supplement-product-decisions">Supplement Product Decisions</a> · <a href="/apply">Apply To Work With Steve</a></p>
   </section>
   <section class="crawler-section crawler-disclaimer" aria-labelledby="crawler-greens-mvm-disclaimer-heading">
     <h2 id="crawler-greens-mvm-disclaimer-heading">Supplement And Medical Disclaimer</h2>
@@ -8800,7 +8690,7 @@ const STATIC_ARTICLE_BODY_OVERRIDES = {
     <ul>
       <li><a href="/collections/men-over-40-strength-and-recovery">Men Over 40 Strength And Recovery Collection</a></li>
       <li><a href="/for/men-over-40">Fitness Coaching For Men Over 40</a></li>
-      <li><a href="/coaching-intensive?coach=steve#apply">Apply To Work With Steve</a></li>
+      <li><a href="/apply">Apply To Work With Steve</a></li>
       <li><a href="https://shop.titanforgefit.com/collections/supplements">Review current supplement labels on Shopify</a></li>
     </ul>
   </section>
@@ -8862,7 +8752,7 @@ const STATIC_ARTICLE_BODY_OVERRIDES = {
     <h2 id="crawler-recovery-stack-disclosure-heading">Commercial-Interest Disclosure</h2>
     <p>Titan Forge sells supplements, including creatine and protein products, so we have a commercial interest in this topic. This guide links only the current creatine, vanilla plant-protein, and vanilla whey products whose public label facts and claim boundaries support inclusion.</p>
     <p>Recovery-adjacent sleep, glutamine, and probiotic products are intentionally not linked because this article does not have sufficient product-specific evidence to recommend them. A product link is an option to review—not a statement that the product is necessary.</p>
-    <p><a href="/coaching-intensive?coach=steve#apply">Apply To Work With Steve</a> when the recovery problem needs a plan decision instead of another product.</p>
+    <p><a href="/apply">Apply To Work With Steve</a> when the recovery problem needs a plan decision instead of another product.</p>
   </section>
   <section class="crawler-section crawler-disclaimer" aria-labelledby="crawler-recovery-stack-disclaimer-heading">
     <h2 id="crawler-recovery-stack-disclaimer-heading">Supplement And Medical Disclaimer</h2>
@@ -8930,7 +8820,7 @@ const STATIC_ARTICLE_BODY_OVERRIDES = {
     <h2 id="crawler-plant-whey-disclosure-heading">Commercial-Interest Disclosure And The Titan Forge Take</h2>
     <p>Titan Forge sells both plant protein and whey protein and may earn revenue from the two product links above. That commercial interest is why the product pages are used only as current-label references—not as evidence that either powder works better.</p>
     <p>Choose whey when dairy fits, the current label and tolerance make sense, and it is the most practical way to close the gap. Choose a well-formulated plant option when it better fits a vegan or dairy-avoiding pattern and the current serving supports the plan. Choose neither when food already covers the target or the label, allergy, health, or cost context is not a fit.</p>
-    <p>Next steps: <a href="/collections/supplement-product-decisions">Supplement Product Decisions Collection</a> · <a href="/coaching-intensive?coach=steve#apply">Apply To Work With Steve</a></p>
+    <p>Next steps: <a href="/collections/supplement-product-decisions">Supplement Product Decisions Collection</a> · <a href="/apply">Apply To Work With Steve</a></p>
   </section>
   <section class="crawler-section crawler-disclaimer" aria-labelledby="crawler-plant-whey-disclaimer-heading">
     <h2 id="crawler-plant-whey-disclaimer-heading">Supplement And Medical Disclaimer</h2>
@@ -9152,7 +9042,7 @@ const STATIC_ARTICLE_BODY_OVERRIDES = {
 // on mobile, 2026-10-07). Same srcset and sizes as the <head> preload and the
 // app's <img>, so all three resolve to ONE download.
 function homeHeroFigure() {
-  return `<figure class="home-photo-bleed"><img src="${HOME_HERO_SRC}" srcset="${HOME_HERO_SRCSET}" sizes="${HOME_HERO_SIZES}" alt="Steve with the Titan Forge elite group coaches at a live event" width="1200" height="1600" fetchpriority="high" decoding="sync"><div class="home-photo-bleed__scrim" aria-hidden="true"></div></figure>`;
+  return `<figure class="home-photo-bleed"><img src="${HOME_HERO_SRC}" srcset="${HOME_HERO_SRCSET}" sizes="${HOME_HERO_SIZES}" alt="Steve 'Doc' Ginevan, PhD, founder and head coach of Titan Forge Fitness" width="1200" height="1600" fetchpriority="high" decoding="sync"><div class="home-photo-bleed__scrim" aria-hidden="true"></div></figure>`;
 }
 
 export function staticRouteContent(route, meta) {
@@ -9206,9 +9096,6 @@ export function staticRouteContent(route, meta) {
 </section>`
     : '';
   const collectionList = staticCollectionIndex(route);
-  const sisterSiteLink = SISTER_SITE_LINKS[route]
-    ? `<section class="crawler-section crawler-sister-site" aria-label="Related reading on Gains From Geebs"><p>Deeper on this topic from our sister site: ${SISTER_SITE_LINKS[route]}</p></section>`
-    : '';
   const contextualShopLink = CONTEXTUAL_SHOP_LINKS[route]
     ? `<section class="crawler-section crawler-shop-context" aria-label="Shop support tools"><p>${CONTEXTUAL_SHOP_LINKS[route]}</p></section>`
     : '';
@@ -9257,7 +9144,6 @@ ${googleProofRoutes(route)}
 ${localConversionBlock(route)}
 ${contextualShopLink}
 ${contextualNutritionCoachingLink}
-${sisterSiteLink}
 ${alohaDemandBlock(route)}
 ${articleList}
 ${collectionList}

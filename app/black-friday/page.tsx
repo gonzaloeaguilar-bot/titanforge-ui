@@ -89,8 +89,8 @@ const faqs = [
     a: "A $400 deposit holds your rate and package. The remaining balance is due by January 4, 2027. You can begin coaching immediately or hold your start date until January 4.",
   },
   {
-    q: "Who are the coaches for this program?",
-    a: "You are coached 1:1 by Steve Ginevan, PhD (biomechanics and progressive strength programming) or Kris Oddo (nutrition compliance and body recomposition).",
+    q: "Who is the coach for this program?",
+    a: "You are coached 1:1 by Steve Ginevan, PhD (biomechanics and progressive strength programming).",
   },
   {
     q: "What if I need to stop coaching early?",

@@ -156,7 +156,7 @@ function Hero() {
           src={HOME_HERO_SRC}
           srcSet={HOME_HERO_SRCSET}
           sizes="100vw"
-          alt="Steve 'Doc' Ginevan, PhD and the Titan Forge coaching team"
+          alt="Steve 'Doc' Ginevan, PhD, founder and head coach of Titan Forge Fitness"
           className="hero__backdrop-img"
           loading="eager"
           fetchPriority="high"
@@ -888,9 +888,9 @@ function AboutTrainers() {
         <div className="trainers-head">
           <div>
             <Eyebrow>About the trainers</Eyebrow>
-            <h2>Meet your coaches.</h2>
+            <h2>Meet your coach.</h2>
             <p className="intro">
-              Evidence-led fitness coaching founded and led by Steve &ldquo;Doc&rdquo; Ginevan, PhD and executive coaching led by Kris. Built for people who want structure, measurement, and sustainable results.
+              Evidence-led fitness coaching founded and led by Steve &ldquo;Doc&rdquo; Ginevan, PhD. Built for people who want structure, measurement, and sustainable results.
             </p>
           </div>
         </div>
@@ -898,7 +898,7 @@ function AboutTrainers() {
         <div
           className="home-trainers-carousel"
           role="region"
-          aria-label="Coaches carousel"
+          aria-label="Your coach"
         >
           {COACH_LANES.map((c, idx) => (
             <div
@@ -947,7 +947,7 @@ function AboutTrainers() {
 
         <div className="trainers-footer">
           <Btn kind="ghost" href="/coaches" arrow>
-            Meet the full coaching team
+            More about your coach
           </Btn>
         </div>
       </div>

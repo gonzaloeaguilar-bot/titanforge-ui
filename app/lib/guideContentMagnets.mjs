@@ -152,7 +152,7 @@ export const MAGNET_GUIDES = {
         links: [
           ['/pricing', 'Current plans and rates'],
           ['/for/personal-training-englewood-centennial', 'Training near Lone Tree, Inverness and the Denver Tech Center'],
-          ['/coaching-intensive#apply', 'Apply for coaching'],
+          ['/apply', 'Apply for coaching'],
         ],
       },
       {
@@ -405,7 +405,7 @@ export const MAGNET_GUIDES = {
           `It cannot set your calories, judge your food choices, or know your health history. Protein is one number in a plan. If food is where the plan keeps falling apart, Nutrition Only coaching is ${NUTRITION_ONLY} and the application costs nothing. Steve “Doc” Ginevan, PhD reviews every application before any call.`,
         ],
         links: [
-          ['/coaching-intensive#apply', 'Apply for coaching'],
+          ['/apply', 'Apply for coaching'],
           ['/for/nutrition-coaching', 'Nutrition coaching'],
           ['/for/body-recomposition', 'Body recomposition coaching'],
         ],
@@ -500,7 +500,7 @@ export const MAGNET_GUIDES = {
           'In the gym at 9780 S Meridian Blvd that means a coach watching your technique, setting the loads and keeping the session on track. There is no published price for in-person sessions; it is confirmed when you apply. You can also ask a question first by calling (720) 916-7235.',
         ],
         links: [
-          ['/coaching-intensive#apply', 'Apply for coaching'],
+          ['/apply', 'Apply for coaching'],
           ['/contact', 'Contact Titan Forge Fitness'],
           ['/for/personal-training-englewood-centennial', 'Hours, drive times and location'],
         ],

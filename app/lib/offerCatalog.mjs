@@ -150,7 +150,7 @@ const OFFERS = [
       "type": "application",
       "url": "https://titanforgefit.com/apply"
     },
-    "shortDescription": "The most direct access, with scheduled video calls and coaching decisions from Steve or Kris.",
+    "shortDescription": "The most direct access, with scheduled video calls and coaching decisions from Steve.",
     "bestFor": "You want the highest level of access and scheduled face-to-face time.",
     "requiresApplication": true
   },

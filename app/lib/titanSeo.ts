@@ -36,15 +36,6 @@ export type RouteMeta = {
 };
 
 export const routeFaqs = {
-  // Verbatim from the visible FAQ block on app/coaching-intensive/page.tsx
-  // ("QUESTIONS BEFORE YOU APPLY?"). Structured data must summarise what a visitor
-  // can actually read, so these are copied, not rewritten.
-  "/coaching-intensive": [
-    ["Is the coaching really free?", "Yes. The 30 days of 1:1 coaching are free. If you are selected, a $50 deposit holds your spot. It is never taken when you apply; it is handled on your selection call."],
-    ["Do I have to share my results?", "No. Completely optional. You can win and stay 100% private. Your choice."],
-    ["What if I miss a week?", "Real coaching adapts to real life. We adjust. Goal is 30 days of progress, not 30 days of perfection."],
-    ["Can I switch coaches mid-program?", "No. We match you based on your application. We make sure you're the right fit before day 1."],
-  ],
   "/start": [
     ["Does the path finder collect my information?", "No. The path finder is a no-PII selector. It only helps you decide whether coaching, programs, resources, or the readiness check is the better first step."],
     ["What if more than one path fits me?", "Pick the path that solves the biggest current constraint. If you are unsure, start with the free readiness check or apply and explain the overlap."],
@@ -74,9 +65,8 @@ export const routeFaqs = {
     ["Does the shop page use live Shopify products?", "Yes. The page reads the Titan Forge Shopify catalog and sends product-detail, cart, account, and checkout activity to the Shopify store. If the catalog API is temporarily unavailable, the page uses a limited fallback rather than inventing availability."],
   ],
   "/about": [
-    ["Who coaches at Titan Forge Fitness?", "Titan Forge Fitness is led by two coaches: founder and head coach Steve 'Doc' Ginevan, PhD, and VP and executive coach Kris. They coach clients in person in Englewood, Colorado and online worldwide."],
+    ["Who coaches at Titan Forge Fitness?", "Titan Forge Fitness is led by founder and head coach Steve 'Doc' Ginevan, PhD. He coaches clients in person in Englewood, Colorado and online worldwide."],
     ["What is the Titan Forge coaching philosophy?", "The philosophy is foundation first: assess the person, build repeatable training and nutrition habits, communicate honestly, and adjust from evidence instead of hype."],
-    ["How do the two coaches differ?", "Steve 'Doc' Ginevan, PhD focuses on methodical, data-driven programming, biomechanics, and body recomposition. Kris specializes in high-touch, executive-style accountability for busy professionals with demanding schedules."],
   ],
   "/contact": [
     ["Where is Titan Forge Fitness located?", "Titan Forge Fitness is at 9780 S Meridian Blvd, Englewood, CO 80112. Call (720) 916-7235. Coaching is also available in Centennial and Parker and online worldwide."],
@@ -654,7 +644,7 @@ export const routeFaqs = {
   ],
   "/guides/best-online-fitness-coaching-for-men-over-40": [
     ["Who is the best online fitness coach for men over 40?", "There is no single best one, because the options solve different problems. Barbell-strength specialists suit people whose goal is the lifts. Physique and hypertrophy systems suit people who want a published methodology. Individual practices suit people who want one named coach who knows their week. App-first tiers suit people who have not yet run a structured plan to completion. A local in-person trainer beats all of them if you have never trained with a barbell."],
-    ["Which providers are named on this page and why?", "Barbell Logic, Renaissance Periodization, Titan Forge Fitness and Gains From Geebs. Each was checked against its own live public page on 16 September 2026 and we only repeat what those pages say about themselves. Titan Forge publishes this list and is one of the options on it, which you should factor in."],
+    ["Which providers are named on this page and why?", "Barbell Logic, Renaissance Periodization and Titan Forge Fitness. Each was checked against its own live public page on 16 September 2026 and we only repeat what those pages say about themselves. Titan Forge publishes this list and is one of the options on it, which you should factor in."],
     ["Why does this page not compare prices?", "Because prices change and a stale number on our page would be worse than no number. We publish our own current rates on the pricing page and link out for everyone else."],
     ["Is this a ranked list?", "No. There is no score, no ranking and no affiliate arrangement behind any name here. The providers are grouped by the kind of problem they are built for, which is the comparison that actually helps you choose."],
     ["Is online coaching a good idea after 40?", "It can be, and the age itself is not the deciding factor. What decides it is whether your problem is knowing what to do and what to change, or something else. Recovery, joint tolerance, sleep and accumulated life stress need more respect after 40, and any coaching worth paying for adjusts the plan around them."],
@@ -801,7 +791,6 @@ const routeList = [
   ["/", "Titan Forge Fitness | Personal Training Near DTC & Lone Tree", "Titan Forge Fitness offers personal training in Englewood, CO, near the Denver Tech Center and Lone Tree, plus online coaching and nutrition guidance.", "WebPage", "home", "Titan Forge Fit, Titan Forge Fitness, Englewood Colorado personal training, strength coaching, online fitness coaching, nutrition coaching", 1],
   ["/start", "Find Your Path — Titan Forge Fitness", "Use the Titan Forge no-PII path finder to choose between online coaching, Parker personal training, nutrition coaching, programs, resources, or shop support.", "WebPage", "selector", "fitness coaching quiz, online coaching selector, personal training Parker CO", 0.9],
   ["/apply", "Apply For Coaching — Titan Forge Fitness", "Apply for Titan Forge coaching or use the free readiness check first. Built for adults ready to stop guessing, communicate honestly, and use accountability well.", "Service", "apply", "apply for fitness coaching, online fitness coaching application, Englewood CO personal training application", 0.9],
-  ["/coaching-intensive", "Fitness Coaching Scholarship — 30-Day 1:1 Intensive | Titan Forge Fitness", "Apply for a Titan Forge coaching scholarship: 30 days of 1:1 coaching with up to 3 spots, free to apply, applications open year-round.", "Service", "apply", "fitness coaching scholarship, free fitness coaching, coaching scholarship application, 30 day coaching intensive, 1:1 online coaching scholarship", 0.9],
   ["/coaching", "Online & In-Person Fitness Coaching | Titan Forge", "Online or in-person fitness coaching with assessment, form feedback, nutrition guidance, and accountability built around real life. See plans and apply.", "Service", "coaching", "Titan Forge Fitness, online fitness coaching, nutrition coaching, Englewood personal trainer, evidence based fitness coach", 0.9],
   ["/programs", "Training Programs — Titan Forge", "Structured Titan Forge program paths for people who want a plan, not random workouts, with conservative public detail until offer names and inclusions are finalized.", "Service", "programs", "training programs, strength program, workout program, progressive overload", 0.8],
   ["/method", "The Forge Method — Titan Forge Fitness", "The Titan Forge coaching method: understand the person, build the foundation, do the work, and adjust from feedback so training and nutrition survive real life.", "WebPage", "method", "fitness coaching method, evidence based training method, progressive overload coaching", 0.9],
@@ -851,7 +840,7 @@ const routeList = [
   ["/collections/personalized-plan-adjustments-and-coaching-feedback", "Personalized Plan Adjustments Collection — Titan Forge Fitness", "A Titan Forge collection for personalized fitness plans, workout feedback, training dose, disrupted weeks, exercise changes, and coaching adjustments.", "CollectionPage", "collection", "personalized fitness plan, fitness coach workout feedback, workout plan too hard, workout plan too easy, life disrupts training, change exercises", 0.75],
   ["/collections/coaching-process-and-accountability", "Coaching Process And Accountability Collection — Titan Forge Fitness", "A Titan Forge collection for coaching intake, weekly check-ins, accountability, motivation, and plan-adjustment decisions.", "CollectionPage", "collection", "fitness coaching process, coaching intake questions, weekly fitness check-ins, accountability coaching", 0.75],
   ["/shop", "Shop Support Tools — Titan Forge Fitness", "Titan Forge foundation-first supplements and apparel framed as support tools after training, nutrition, sleep, recovery, and consistency are in place.", "CollectionPage", "shop", "Titan Forge shop, supplements, fitness apparel, protein, creatine", 0.6],
-  ["/about", "About The Coaches — Titan Forge Fitness", "Meet Steve 'Doc' Ginevan, PhD and Kris at Titan Forge Fitness in Englewood, CO. Evidence-led 1:1 personal training and online coaching with zero guesswork.", "AboutPage", "about", "Titan Forge coaches, Steve Ginevan, Kris Titan Forge, personal trainer Englewood Colorado", 0.8],
+  ["/about", "About Your Coach — Titan Forge Fitness", "Meet Steve 'Doc' Ginevan, PhD at Titan Forge Fitness in Englewood, CO. Evidence-led 1:1 personal training and online coaching with zero guesswork.", "AboutPage", "about", "Titan Forge coach, Steve Ginevan, personal trainer Englewood Colorado", 0.8],
   ["/contact", "Contact Titan Forge Fitness — Englewood And Online", "Contact Titan Forge Fitness in Englewood, CO or request an intro call for online coaching, in-person training, or nutrition coaching.", "ContactPage", "contact", "contact Titan Forge Fitness, Englewood CO fitness coach, online coaching intro call", 0.5],
   ["/pricing", "Coaching Pricing And Plans — Titan Forge Fitness", "Titan Forge coaching plans and pricing: premium video, standard check-in, nutrition-only, and app + community, plus the prepay bonus and referral credit.", "WebPage", "pricing", "Titan Forge coaching pricing, online fitness coaching cost, nutrition coaching price, fitness coaching plans", 0.8],
   ["/memberships/science-based-community", "Science-Based Fitness Community — $24.99/Month | Titan Forge", "Join the Titan Forge Science-Based Telegram community for practical fitness discussion and accountability at $24.99 per month.", "Product", "membership", "science based fitness community, Telegram fitness community, Titan Forge membership", 0.9],
@@ -894,7 +883,6 @@ const routeList = [
   ["/free/daily-planner", "Daily Forge Planner — Titan Forge Fitness", "A daily training, nutrition, and recovery planner that tracks daily anchors locally on this device.", "WebPage", "daily_tool", "daily fitness planner, daily habit tracker, fitness checklist, local daily log", 0.4],
   ["/free/daily-log", "Daily Forge Log — Titan Forge Fitness", "A daily training session, top set, nutrition, and recovery log that tracks daily anchors locally on this device.", "WebPage", "daily_tool", "daily workout log, daily training tracker, fitness journal, local daily log", 0.4],
   ["/free/daily-readiness", "Daily Training Readiness — Titan Forge Fitness", "Assess daily recovery, sleep, soreness, and fueling markers to determine training readiness and set your daily session intention locally on this device.", "WebPage", "daily_tool", "daily training readiness, workout readiness check, daily fitness recovery, fitness readiness tracker, local daily log", 0.4],
-  ["/team/weekly-handoff", "Steve + Kris Weekly Task Handoff — Titan Forge Fitness", "A private UAT weekly handoff for Steve and Kris: review last week, complete this week's actions, and carry the next priorities forward.", "WebPage", "team_handoff", "Titan Forge weekly handoff, Steve Kris weekly tasks, Titan Forge UAT", 0.1],
   ["/resources/how-to-calculate-macros", "How To Actually Calculate Your Macros — Titan Forge Fitness", "A practical Titan Forge guide to setting calories and macros without crash-diet math or random macro targets.", "Article", "article", "how to calculate macros, macro calculator guide, calories and macros for fat loss", 0.8],
   ["/resources/coaching-vs-templates", "Coaching vs Templates — Titan Forge Fitness", "What you are really paying for when you choose feedback-driven fitness coaching instead of a static workout PDF.", "Article", "article", "coaching vs templates, online coaching benefits, workout template alternative", 0.8],
   ["/resources/supplements-foundation-first", "Supplements for Lifters Over 40 — Titan Forge Fitness", "An evidence-first guide to protein powder, creatine, vitamin D, multivitamins, ashwagandha, resveratrol, and vitality blends for lifters over 40.", "Article", "article", "supplements for lifters over 40, creatine after 40, protein powder after 40", 0.7],
@@ -1567,7 +1555,7 @@ export function isRedirectOnlyRoute(route: string): boolean {
   return REDIRECT_ONLY_ROUTES.has(route);
 }
 
-// Private internal boards (Steve and Kris weekly handoff). Never advertised: not in the
+// Private internal boards (the former weekly handoff, since removed). Never advertised: not in the
 // sitemap, not in llms.txt, always noindex. Routing itself is unchanged.
 export const PRIVATE_ROUTE_RE = /^\/team(?:\/|$)/;
 export function isPrivateRoute(route: string): boolean {

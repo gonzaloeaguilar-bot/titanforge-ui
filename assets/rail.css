@@ -637,7 +637,7 @@
 /* ON A PHONE THE ACTION TAKES ITS OWN LINE. Since the header action became
    a direct child of the header it sat on the title's row at every width, and
    at 393px a 161px "Shop" link squeezed the title column to 107px: one rail
-   header went from 206px to 539px (gainsfromgeebs.com/packages, 2026-09-29).
+   header went from 206px to 539px (another site's packages page, 2026-09-29).
    Only the action moves. The first attempt gave the whole text block a
    minimum measure instead, and that also pushed the small position counter
    ("1/6") and the empty title slot of a headingless rail onto lines of their
@@ -665,7 +665,7 @@
   font: var(--rail-eyebrow-font, inherit);
   letter-spacing: var(--rail-eyebrow-tracking, 0.14em);
   text-transform: var(--rail-eyebrow-transform, uppercase);
-  /* Small text on a brand accent usually fails WCAG AA — the Geebs red is
+  /* Small text on a brand accent usually fails WCAG AA — one brand red is
      3.06:1 on its own background and the FLAS gold 3.02:1 on its own. Give
      these three their own tokens so a brand can lighten the accent for small
      text without touching buttons, where a large filled area passes. */
@@ -2869,7 +2869,7 @@ a.rail-frame__presenter-mark { text-decoration: none; }
    la caja de layout medi­a 14,7 px y su rectangulo pasaba a 27. Como es el
    ultimo item de una fila `space-between`, ese exceso caia fuera del
    contenedor y estiraba el documento. Medido en esteban-media (Next 15): 398
-   px en un viewport de 390. En geebs no salia — su tipografia da un glifo mas
+   px en un viewport de 390. En otro sitio no salia — su tipografia da un glifo mas
    estrecho—, asi que es un fallo que aparece o no segun la fuente del SITIO.
 
    Agrandar la caja lo empeora (mas lado, mas diagonal: llego a 51 px). Lo que
@@ -8948,7 +8948,7 @@ a.rail-frame__presenter-mark { text-decoration: none; }
    sheet, and ANY author display beats it. Put a Tailwind `grid` or `flex`
    inside and the panel renders wide open while aria-expanded says false.
 
-   Not hypothetical: gainsfromgeebs had twelve closed <details> on /science
+   Not hypothetical: another site had twelve closed <details> on /science
    rendering all 96 cards inside them for exactly this reason, and the page
    came to 16,729px on a phone.
 
@@ -9113,7 +9113,7 @@ a.rail-frame__presenter-mark { text-decoration: none; }
   border: 0;
   background: transparent;
   /* NO VA EN EL ACENTO, y es la cuarta vez que esta misma decision se corrige
-     en este kit. Medido por axe sobre la marca de Geebs: acento #b91c1c sobre
+     en este kit. Medido por axe sobre otra marca: acento #b91c1c sobre
      #111 da 2,91:1, y el suelo para texto pequeno es 4,5:1. «Ver mas» no es
      un adorno: es el control que decide si se lee el resto del mensaje.
      El color lo pone el texto normal y el afordance lo llevan el subrayado y
@@ -9191,7 +9191,7 @@ a.rail-frame__presenter-mark { text-decoration: none; }
   background: transparent;
   /* `--_accent-text`, no `--_accent`. El primero es el acento COMO TEXTO —el
      kit ya distingue los dos— y el segundo es el acento como relleno. Medido
-     sobre la marca de Geebs: el relleno da 2,91:1 sobre #111 y el suelo para
+     sobre otra marca: el relleno da 2,91:1 sobre #111 y el suelo para
      texto pequeno es 4,5:1. Sin fondo detras que lo sostenga, esto es texto. */
   color: var(--rail-promo-beside-action-color, var(--_accent-text));
   font-weight: var(--rail-weight-bold, 700);

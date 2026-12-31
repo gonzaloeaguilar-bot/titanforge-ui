@@ -248,7 +248,7 @@ export default function SteveCompanion({ slug, title, shortAnswer, faqs }: Steve
                     </p>
                     <div className="steve-companion-actions">
                       <Link
-                        href="/coaching-intensive#apply"
+                        href="/apply"
                         onClick={() =>
                           track("cta_click", {
                             cta_id: "steve_companion_apply",

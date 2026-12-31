@@ -48,7 +48,6 @@ const ROUTES = [
   '/for/beginners', '/for/body-recomposition', '/for/nutrition-coaching', '/for/men-over-40',
   '/vs/personal-trainer', '/vs/workout-template', '/vs/fitness-apps', '/vs/group-classes', '/vs/meal-plans', '/vs/supplements',
   '/free/forge-readiness-check', '/free/daily-habit', '/free/daily-planner', '/free/daily-log', '/free/daily-readiness',
-  '/team/weekly-handoff',
   ...Object.keys((typeof globalThis !== 'undefined' && globalThis.TITAN_GUIDES) || {}),
 ];
 function isInternalRoute(href = '') {
@@ -284,7 +283,7 @@ const ROUTE_FAQS = {
     ['What equipment do I need to participate in online coaching?', 'Coaching programs are built around your actual training environment. We design customized programs for full commercial gyms, minimalist home garage gyms with barbells and power racks, dumbbell-only setups, and flexible bodyweight or resistance-band routines for frequent travelers.'],
     ['How are nutrition targets calculated and updated?', 'Your coach sets a daily protein baseline and calorie guideline from your current body composition, training load, and schedule, rather than assigning a rigid meal plan. Sustainable whole-food defaults come first. Targets are adjusted from two to three weeks of verified weight, measurement, and adherence trend data, so a single heavy or light week does not move the plan.'],
     ['What happens when I travel or work irregular hours?', 'Your coach plans for disruption before it happens rather than reacting to it afterwards. That means a shortened session you can run in a hotel gym, a bodyweight fallback when there is no equipment at all, and eating-out defaults that keep protein and calories roughly on target. The aim is to keep the week intact, not to replicate a perfect one.'],
-    ['Who coaches at Titan Forge?', 'Titan Forge Fitness is founded and led by Steve "Doc" Ginevan, PhD. He coaches training, nutrition, and accountability from an analytical, evidence-driven standpoint: assessment first, a plan built around your real constraints, then weekly check-ins that adjust from measured trends. Kris Oddo coaches alongside Steve on the 30-day coaching intensive that Titan Forge runs jointly with Gains From Geebs, which is a separate offer from ongoing 1:1 coaching.'],
+    ['Who coaches at Titan Forge?', 'Titan Forge Fitness is founded and led by Steve "Doc" Ginevan, PhD. He coaches training, nutrition, and accountability from an analytical, evidence-driven standpoint: assessment first, a plan built around your real constraints, then weekly check-ins that adjust from measured trends.'],
     ['What is the difference between the website support assistant and the human coaches?', 'The website support assistant provides immediate answers to general service and informational questions on the site. All individual client assessments, program creation, lifting video reviews, weekly check-in evaluations, and training adjustments are performed directly by your human coach.'],
     ['Why does Titan Forge avoid guaranteed-outcome promises?', 'Individual fitness adaptations depend on starting health, adherence, genetic factors, sleep quality, stress levels, and consistent follow-through over time. Promising guaranteed transformations is medically and ethically inappropriate. Titan Forge focuses on rigorous, evidence-aware coaching processes and transparent progress tracking.'],
     ['How does online coaching compare to hiring a local personal trainer in Parker or Englewood?', 'Local in-person training is ideal for lifters needing hands-on spotting and live equipment guidance during a scheduled gym hour. Online coaching provides full weekly programming, video form feedback, complete nutrition guidance, and ongoing accountability across all seven days of the week, with complete scheduling flexibility.'],
@@ -321,9 +320,8 @@ const ROUTE_FAQS = {
     ['Are product claims medical claims?', 'No. Product copy should stay within support-tool language and avoid disease, treatment, cure, or guaranteed-result claims.'],
   ],
   '/about': [
-    ['Who coaches at Titan Forge Fitness?', 'Two coaches lead Titan Forge: founder and head coach Steve "Doc" Ginevan, PhD, and VP and executive coach Kris. They coach clients in person in Englewood, Colorado and online worldwide.'],
-    ['How do the two coaches differ?', 'Steve "Doc" Ginevan, PhD focuses on methodical, data-driven programming, movement quality, and body recomposition. Kris specializes in high-touch accountability for busy professionals with demanding schedules.'],
-    ['Which coach will I work with?', 'Steve and Kris review every application together and match you with the coach who fits your goals, schedule, and communication style.'],
+    ['Who coaches at Titan Forge Fitness?', 'Titan Forge is led by founder and head coach Steve "Doc" Ginevan, PhD. He coaches clients in person in Englewood, Colorado and online worldwide.'],
+    ['Who reviews my application?', 'Steve "Doc" Ginevan, PhD reviews every application personally and maps the right starting plan for your goals, schedule, and communication style.'],
     ['What is the Titan Forge coaching philosophy?', 'The philosophy is foundation first: assess the person, build repeatable training and nutrition habits, communicate honestly, and adjust from evidence instead of hype.'],
   ],
   '/contact': [
@@ -974,7 +972,6 @@ function Footer() {
           <Link href="/pricing">Pricing</Link>
           <Link href="/referral">Referral Program</Link>
           <Link href="/apply">Apply for Coaching</Link>
-          <Link href="/coaching-intensive">Coaching Intensive (scholarship)</Link>
         </div>
         <div className="foot__col">
           <h4>Learn</h4>
@@ -990,7 +987,7 @@ function Footer() {
         </div>
         <div className="foot__col">
           <h4>Company</h4>
-          <Link href="/about">About The Coaches</Link>
+          <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/for/personal-training-englewood-centennial">Lone Tree &amp; DTC Training</Link>
           <Link href="/for/parker-personal-training">Parker Training</Link>
@@ -1215,15 +1212,11 @@ function titanChatStoredState() {
 }
 
 // RULE: routes where the chat widget must never render.
-// Gonzalo has asked repeatedly for the chat bubble to stay off the weekly task
-// board -- it covers the content and the page is for reading, not converting.
-// This list is enforced INSIDE TitanChatWidget rather than at its mount site, so
-// a future <TitanChatWidget /> added anywhere else still cannot put the bubble
-// back on these routes. Add a route here to block it; never special-case it in
-// the app shell.
-const CHAT_WIDGET_BLOCKED_ROUTES = [
-  '/team/weekly-handoff',
-];
+// Routes where the chat bubble must never appear. This list is enforced INSIDE
+// TitanChatWidget rather than at its mount site, so a future <TitanChatWidget />
+// added anywhere else still cannot put the bubble back on these routes. Add a
+// route here to block it; never special-case it in the app shell.
+const CHAT_WIDGET_BLOCKED_ROUTES = [];
 
 function chatWidgetBlocked(pathname) {
   const path = String(pathname || '').replace(/\/+$/, '') || '/';
@@ -1260,7 +1253,7 @@ function TitanChatWidgetInner() {
     return [{
       id: 'msg-welcome',
       sender: 'bot',
-      text: "Welcome! I’m the Titan Forge website coaching assistant. Kris coaches inside Titan Forge, and I can help you compare coaching, Parker personal training, and the best next step.",
+      text: "Welcome! I’m the Titan Forge website coaching assistant. I can help you compare coaching, Parker personal training, and the best next step.",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       quickReplies: experimentRef.current.quickReplies,
     }];
@@ -1460,7 +1453,7 @@ function TitanChatWidgetInner() {
                 <div style={{ fontSize: '14px', fontWeight: '700', color: '#f5f5f7', letterSpacing: '0.01em' }}>Titan Forge Assistant</div>
                 <div style={{ fontSize: '11px', color: '#90a4ae', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <span style={{ width: '6px', height: '6px', borderRadius: '9999px', backgroundColor: '#10b981', display: 'inline-block' }} />
-                  Online • Kris & Titan Forge coaching
+                  Online • Titan Forge coaching
                 </div>
               </div>
             </div>
@@ -1647,17 +1640,6 @@ const COACH_LANES = [
     pos: '50% 12%',
     sub: 'Methodical, data-driven, science-backed coaching for clients who want structure, measurement, and an evidence-first approach to training and nutrition.',
     points: ['Evidence-driven & data-first', 'Structured, measured progression', 'Founder & Head Coach', 'Scientific approach'],
-    href: '/apply',
-    external: false,
-    cta: 'Apply for coaching',
-  },
-  {
-    tag: 'VP & Executive Coach',
-    name: 'Kris',
-    img: '/assets/images/kris-hero.jpg',
-    pos: '50% 12%',
-    sub: 'High-touch, personal-assistant-style coaching for busy executives and professionals who want responsive, hands-on guidance around a packed schedule.',
-    points: ['High-touch communication', 'Built for busy professionals', 'Fast, responsive guidance', 'Structured accountability'],
     href: '/apply',
     external: false,
     cta: 'Apply for coaching',

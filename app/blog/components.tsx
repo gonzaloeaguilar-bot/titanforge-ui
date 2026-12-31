@@ -24,7 +24,7 @@ export function BlogHeader({ currentRoute = '/blog' }: { currentRoute?: string }
           <Link href="/start" className="btn btn--ghost btn--sm nav__intro-desktop">
             Find Your Path
           </Link>
-          <Link href="/coaching-intensive#apply" className="btn btn--ember btn--sm">
+          <Link href="/apply" className="btn btn--ember btn--sm">
             Apply
           </Link>
         </div>
@@ -55,7 +55,7 @@ export function BlogFooter() {
           <Link href="/method">The Method</Link>
           <Link href="/referral">Referral Program</Link>
           <Link href="/start">Find Your Path</Link>
-          <Link href="/coaching-intensive#apply">Apply</Link>
+          <Link href="/apply">Apply</Link>
         </div>
         <div className="foot__col">
           <h4>Learn</h4>

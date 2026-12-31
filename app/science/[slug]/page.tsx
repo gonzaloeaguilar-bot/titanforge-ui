@@ -180,7 +180,7 @@ export default async function SciencePostPage({ params }: { params: Promise<{ sl
               <p className="blog-cta-desc">
                 Apply for personalized fitness coaching designed around your goals, schedule, and recovery needs. Train with intention.
               </p>
-              <Link href="/coaching-intensive#apply" className="btn btn--ember">
+              <Link href="/apply" className="btn btn--ember">
                 Apply For Coaching <span className="arr">→</span>
               </Link>
             </section>

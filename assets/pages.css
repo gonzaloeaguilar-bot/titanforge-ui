@@ -28,8 +28,6 @@
 .handoff-picker__all:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
 .handoff-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
 .handoff-board--single { grid-template-columns: 1fr; margin-top: 16px; }
-.handoff-board[data-view="steve"] .handoff-owner--kris { display: none; }
-.handoff-board[data-view="kris"] .handoff-owner--steve { display: none; }
 .handoff-owner { border: 1px solid var(--line); background: var(--bg-1); }.handoff-owner__head { align-items: end; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: 24px; }.handoff-owner__head h3 { font-family: var(--display); font-size: 38px; font-weight: 500; line-height: .9; margin: 0; text-transform: uppercase; }.handoff-owner__head span { color: var(--steel-300); font-family: var(--mono); font-size: 11px; }
 .handoff-gonzalo-line { border: 1px solid var(--line); border-top: 0; padding: 16px 24px; }
 .handoff-gonzalo-line > p { color: var(--text-2); font-size: 13px; margin: 0; }
@@ -76,8 +74,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 78% 24%;
+  object-position: 50% 4%;
   display: block;
+}
+/* The hero photo is a portrait of one person. On wide screens it sits in the right
+   part of the hero and fades in from the left, so the copy never crosses the subject. */
+@media (min-width: 861px) {
+  .hero--fullbleed .hero__backdrop-img {
+    left: auto;
+    right: 0;
+    width: 58%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
+  }
 }
 .hero--fullbleed .hero__backdrop-scrim {
   position: absolute;
@@ -407,7 +416,7 @@
   .handoff-search__flash { animation: none; outline: 2px solid var(--ember, #c41e3a); }
 }
 
-/* Weekly handoff — post captions. Shown verbatim because Kris and Steve paste
+/* Weekly handoff — post captions. Shown verbatim because the team pasted
    them straight into Instagram. */
 .post-caption { margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 12px; }
 .post-caption__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
@@ -429,7 +438,7 @@
 .post-caption__link { display: inline-block; margin-top: 8px; font-size: 0.82rem; }
 
 /* Weekly handoff — captions attached to the filming list, grouped per person so
-   Kris and Steve each see their own posts and their own site's link. */
+   Each person saw their own posts and link. */
 .rec-captions { margin-top: 28px; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 20px; }
 .rec-captions__title { margin: 0 0 4px; }
 .rec-captions__note { margin: 0 0 18px; font-size: 0.88rem; opacity: 0.72; }
@@ -467,7 +476,7 @@
 /* Weekly handoff board — desktop + mobile ergonomics (UAT 2026-09-21).
    Measured on the live board: the weekly completion control rendered 26x20 CSS px
    and the tracker filters 19px tall, both under the 24px WCAG 2.2 AA minimum
-   (2.5.8), on the single control Kris and Steve press ~30 times a week. The
+   (2.5.8), on the single control pressed ~30 times a week. The
    scholarship table renders 1906px inside a 350px phone column, so only 3 of 12
    columns and 18% of the table are visible at rest — the Contacted action column
    scrolled away the moment they moved sideways. */
@@ -495,7 +504,7 @@
 }
 
 /* One calendar card carries both coaches; the rule separates them so a phone
-   reader can tell where Kris's day ends and Steve's begins. */
+   reader can tell where one person's day ends and the next begins. */
 .handoff-calendar__coach { border-top: 1px solid var(--rule, rgba(255,255,255,.14)); padding-top: .6rem; margin-top: .6rem; }
 .handoff-calendar__coach:first-of-type { border-top: 0; padding-top: 0; }
 .handoff-calendar__coach p { margin: 0 0 .35rem; }
@@ -669,8 +678,6 @@
 .handoff-personbar .handoff-picker { margin-top: 14px; }
 /* The view filter, never a data filter: the hidden nodes stay in the DOM and in
    their original order, because task completion is stored BY POSITION. */
-.handoff-personview[data-view="steve"] [data-person="kris"] { display: none; }
-.handoff-personview[data-view="kris"] [data-person="steve"] { display: none; }
 .handoff-empty-for-you { color: var(--steel-300); font-size: .92rem; margin: 14px 0 0; }
 /* A caption written for another topic is never shown as if it matched. */
 .handoff-calendar__warn { background: rgba(196,30,58,.14); border-left: 3px solid #c41e3a; margin: .6rem 0 .35rem; padding: .6rem .7rem; }
@@ -2047,7 +2054,7 @@
      suggested card) and motion.css (background-position glint for [data-rail-shimmer]). pages.css
      imports motion.css after rail.css, so the card's sweep animated background-position on a
      single gradient: "running" in the API, not one pixel moved on film. Same name, same loss on
-     Geebs. Until the kit renames one, the card uses its own keyframes under a name nothing else
+     another brand. Until the kit renames one, the card uses its own keyframes under a name nothing else
      declares. The kit still owns the duration, the easing and the three passes. */
   .home-v2 .rail-card[data-rail-highlighted="true"]::after { animation-name: home-card-sweep; }
   @keyframes home-card-sweep { to { transform: translateX(100%); } }
@@ -3427,6 +3434,6 @@
 
 /* About hero on phones: photo gets its own fixed band so the label and headline start below the faces, not on top of the bodies. */
 @media (max-width: 860px) {
-  [data-section="about_hero"] .hero__backdrop-img { height: 380px; min-height: 0; object-position: center 18%; }
+  [data-section="about_hero"] .hero__backdrop-img { height: 380px; min-height: 0; object-position: center 6%; }
   [data-section="about_hero"] .hero__wrap { padding-top: 340px; }
 }

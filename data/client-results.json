@@ -13,52 +13,10 @@
     {
       "label": "Human Coaching",
       "value": "100%",
-      "detail": "Every workout feedback, check-in, and nutrition adjustment is handled 1-on-1 by Steve or Kris."
+      "detail": "Every workout feedback, check-in, and nutrition adjustment is handled 1-on-1 by Steve."
     }
   ],
   "transformations": [
-    {
-      "id": "joe-first-month",
-      "name": "Joe",
-      "metric": "-15 lbs",
-      "timeframe": "1 month",
-      "badge": "45 LB DISC · -15 LBS",
-      "headline": "Joe's first month.",
-      "quote": "I'm really happy with how the first month went and think you are on point with your coaching. Thanks so much I'm excited for the next couple months.",
-      "context": "Joe recorded two photos at 200 lbs and 185 lbs, one month apart. Weights and progress photos shared with permission.",
-      "image": "/results/client-win-joe-15lb-1month.jpg",
-      "width": 1200,
-      "height": 1732,
-      "alt": "Coaching client Joe before and after photos one month apart with his message about the first month of coaching"
-    },
-    {
-      "id": "conor-three-months",
-      "name": "Conor",
-      "metric": "+5 lbs muscle",
-      "timeframe": "3 months",
-      "badge": "25 LB DISC · +5 LBS MUSCLE",
-      "headline": "Conor after three months.",
-      "quote": "These results are real man, all thanks to the attention that you give me. You've really helped me a lot through this process!",
-      "context": "Conor put 5 pounds of lean muscle on in 3 months with customized progressive overload and dialed nutrition.",
-      "image": "/results/client-win-conor-5lb-muscle-3mo.jpg",
-      "width": 1200,
-      "height": 1878,
-      "alt": "Coaching client Conor before and after photos three months apart with his message about the coaching process"
-    },
-    {
-      "id": "sam-strength-confidence",
-      "name": "Sam",
-      "metric": "Recomp & Strength",
-      "timeframe": "Ongoing",
-      "badge": "COMPETITION DISC · RECOMP",
-      "headline": "Sam fell back in love with the gym.",
-      "quote": "These workouts have helped me build strength, confidence, and the physique I was working toward. The intentional structure and intensity of the program has made me fall in love with the gym again.",
-      "context": "Structured progression restored training consistency, physique definition, and confidence in the gym.",
-      "image": "/results/client-win-sam-strength-confidence.jpg",
-      "width": 1200,
-      "height": 1883,
-      "alt": "Coaching client Sam before and after photos with his message about building strength and confidence"
-    },
     {
       "id": "client-36-lbs-under-200",
       "name": "Anonymous Athlete",
@@ -72,73 +30,9 @@
       "width": 1320,
       "height": 1500,
       "alt": "Athlete milestone screenshot showing 36 lb weight drop under 200 lbs"
-    },
-    {
-      "id": "traveling-transformation",
-      "name": "Traveling Client",
-      "metric": "Side & Back Recomp",
-      "timeframe": "Custom Plan",
-      "badge": "25 LB DISC · RECOMP",
-      "headline": "Front, side and back, before and after.",
-      "quote": "Maintained workout intensity and clean meal defaults while traveling frequently for work.",
-      "context": "Full body recomposition achieved while navigating frequent business travel and changing hotel gym access.",
-      "image": "/results/client-win-traveling-transformation.jpg",
-      "width": 1200,
-      "height": 1486,
-      "alt": "Coaching client side and back before and after transformation photos"
-    },
-    {
-      "id": "new-program-results",
-      "name": "New Program Athlete",
-      "metric": "Physique Definition",
-      "timeframe": "New Phase",
-      "badge": "TF IRON · NEW PHASE",
-      "headline": "Loving the results so far.",
-      "quote": "Loving the results I'm seeing so far with the new program! Appreciate you as always brotha.",
-      "context": "Progressive overload adjustments and focused exercise selection producing visible physique definition.",
-      "image": "/results/client-win-new-program-results.jpg",
-      "width": 1200,
-      "height": 1859,
-      "alt": "Coaching client before and after photos with his message about results on the new program"
     }
   ],
   "stories": [
-    {
-      "id": "justin-online-2-months-10-lbs",
-      "name": "Justin",
-      "age": 24,
-      "coachingLength": "2 months coached",
-      "headline": "Down 10 pounds and carrying more confidence into daily life.",
-      "quote": "Since training with Kris, I've lost 10 lb, which has definitely given me more confidence. I'm also noticing changes in my daily life: I am not as tired during work and I can lift things easier than before.",
-      "outcome": "2 months · down 10 lb, more energy, higher daily work stamina",
-      "screenshot": "/results/justin-online-weight-loss-testimonial-cropped.jpg",
-      "screenshotWidth": 589,
-      "screenshotHeight": 530
-    },
-    {
-      "id": "jon-miller-6-months-first-pull-ups",
-      "name": "Jon Miller",
-      "age": 27,
-      "coachingLength": "6 months coached",
-      "headline": "From zero pull-ups to five on his own.",
-      "quote": "Kris helped me improve my form and my confidence, and he kept me accountable with my diet. Before I couldn't do a single pull-up, and now I can do five all on my own.",
-      "outcome": "6 months · clean movement mechanics, diet accountability, 5 strict pull-ups",
-      "screenshot": "/results/jon-miller-pull-up-testimonial-cropped.jpg",
-      "screenshotWidth": 589,
-      "screenshotHeight": 400
-    },
-    {
-      "id": "jhoan-rincon-3-months-technique-health",
-      "name": "Jhoan Rincon",
-      "age": 46,
-      "coachingLength": "3 months coached",
-      "headline": "Better technique, better health, and support to keep going.",
-      "quote": "Kris has a natural talent for coaching and for making me understand the proper technique for each exercise and exactly which muscles we are working. Most importantly, he changed the way I view my life, encouraging me to take better care of my body, my mind, and my health.",
-      "outcome": "3 months · joint-friendly over-40 technique, weekly adherence, renewed vitality",
-      "screenshot": "/results/jhoan-rincon-coaching-testimonial-cropped.jpg",
-      "screenshotWidth": 589,
-      "screenshotHeight": 900
-    },
     {
       "id": "thomas-13-weeks-weight-gain",
       "name": "Thomas",
@@ -150,18 +44,6 @@
       "screenshot": "/results/thomas-13-weeks-weight-gain-testimonial-cropped.jpg",
       "screenshotWidth": 589,
       "screenshotHeight": 650
-    },
-    {
-      "id": "jordan-miller-6-months-28-pull-ups",
-      "name": "Jordan Miller",
-      "age": 27,
-      "coachingLength": "6 months coached",
-      "headline": "From no pull-ups to a 28-rep best.",
-      "quote": "Kris has done a phenomenal job guiding me in building my chest and arms while helping me understand the proper form and intensity for each set. He has held me accountable with my diet. I went from being unable to do a pull-up to doing multiple, with a best record of 28.",
-      "outcome": "6 months · chest & arm development, diet accountability, 28-rep pull-up PR",
-      "screenshot": "/results/jordan-miller-6-months-pull-ups-testimonial-cropped.jpg",
-      "screenshotWidth": 589,
-      "screenshotHeight": 740
     },
     {
       "id": "juan-online-4-5-months",
@@ -186,16 +68,6 @@
     }
   ],
   "messages": [
-    {
-      "id": "anthony-online-accountability",
-      "name": "Anthony",
-      "tag": "Nutrition Accountability",
-      "headline": "Ready to track every day.",
-      "context": "A live nutrition push where Kris lays out the food targets and Anthony commits to daily tracking, meal prep, and workout reporting.",
-      "screenshot": "/results/anthony-online-accountability-cropped.jpg",
-      "screenshotWidth": 589,
-      "screenshotHeight": 400
-    },
     {
       "id": "jordan-miller-training-reaction",
       "name": "Jordan",
